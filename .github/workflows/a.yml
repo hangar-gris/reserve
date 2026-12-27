@@ -1,0 +1,10 @@
+on: push
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release view r -R $GITHUB_REPOSITORY || gh release create r -R $GITHUB_REPOSITORY --title r --notes r
+        env:
+          GH_TOKEN: ${{ github.token }}
